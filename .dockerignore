@@ -1,0 +1,17 @@
+.git/
+.gitignore
+azure-pipelines.yml
+jest.config.ts
+.eslintrc.js
+.prettierrc
+test/
+README.md
+node_modules/
+Dockerfile
+.dockerignore
+manifests
+.vscode
+dist
+coverage
+.husky
+scripts

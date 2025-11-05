@@ -1,0 +1,164 @@
+apiVersion: template.openshift.io/v1
+kind: Template
+labels:
+  demo: <APP_NAME_TEM>
+metadata:
+  annotations:
+    description: template definicion ms
+    iconClass: node
+    tags: node
+  name: <APP_NAME_TEM>
+  namespace: <NAME_SPACE>
+objects:
+  - apiVersion: image.openshift.io/v1
+    kind: ImageStream
+    metadata:
+      name: <APP_NAME>
+      namespace: <NAME_SPACE>
+      labels:
+        application: <APP_NAME>
+        app: <APP_NAME>
+        app.kubernetes.io/component: <APP_NAME>
+        app.kubernetes.io/instance: <APP_NAME>
+        app.kubernetes.io/name: <APP_NAME>
+    spec:
+      tags:
+        - name: <GIT_COMMIT>
+          annotations:
+            openshift.io/generated-by: OpenShiftWebConsole
+            openshift.io/imported-from: <GITLAB_REGISTRY>:<GIT_COMMIT>
+          from:
+            kind: DockerImage
+            name: <GITLAB_REGISTRY>:<GIT_COMMIT>
+          generation: 2
+          importPolicy:
+            insecure: true
+          referencePolicy:
+            type: Local
+  - apiVersion: v1
+    kind: ConfigMap
+    metadata:
+      name: <APP_NAME_CM>
+      namespace: <NAME_SPACE>
+    data:
+      ENVIRONMENT: "<ENVIRONMENT>"
+      LOG_LEVEL: "<LOG_LEVEL>"
+      PORT: "<PORT>"
+      DATABASE_HOST: "<DATABASE_HOST>"
+      DATABASE_PORT: "<DATABASE_PORT>"
+      DATABASE_DATABASE: "<DATABASE_DATABASE>"
+      DATABASE_SCHEMA: "<DATABASE_SCHEMA>"
+      DATABASE_USER: "<DATABASE_USER>"
+      DATABASE_PASSWORD: "<DATABASE_PASSWORD>"
+      DATABASE_LOG: "<DATABASE_LOG>"
+      AWS_S3_BUCKET_NAME_SOLICITUDES: "<AWS_S3_BUCKET_NAME_SOLICITUDES>"
+      AWS_S3_BUCKET_NAME_RESPUESTAS: "<AWS_S3_BUCKET_NAME_RESPUESTAS>"
+      AWS_S3_BUCKET_REGION: "<AWS_S3_BUCKET_REGION>"
+      AWS_S3_ACCESS_KEY: "<AWS_S3_ACCESS_KEY>"
+      AWS_S3_SECRET_KEY: "<AWS_S3_SECRET_KEY>"
+      AWS_LAMBDA_REGION: "<AWS_LAMBDA_REGION>"
+      AWS_LAMBDA_ACCESS_KEY: "<AWS_LAMBDA_ACCESS_KEY>"
+      AWS_LAMBDA_SECRET_KEY: "<AWS_LAMBDA_SECRET_KEY>"
+      AWS_LAMBDA_FUNCTION_NAME: "<AWS_LAMBDA_FUNCTION_NAME>"
+      INTERESADOS_GET_BY_ID_API_URL: "<INTERESADOS_GET_BY_ID_API_URL>"
+      INTERESADOS_MAX_CONCURRENTS: "<INTERESADOS_MAX_CONCURRENTS>"
+      TODO_CREATE_API_URL: "<TODO_CREATE_API_URL>"
+      TODO_UPDATE_API_URL: "<TODO_UPDATE_API_URL>"
+      TODO_MAX_CONCURRENTS: "<TODO_MAX_CONCURRENTS>"
+      TODO_AXIOS_RETRIES: "<TODO_AXIOS_RETRIES>"
+      TODO_AXIOS_DELAY: "<TODO_AXIOS_DELAY>"
+      RESPUESTAS_MAX_CONCURRENTS: "<RESPUESTAS_MAX_CONCURRENTS>"
+      NOTIFICACIONES_CANTIDAD_MAX_INTERESADOS_POR_ENVIO: "<NOTIFICACIONES_CANTIDAD_MAX_INTERESADOS_POR_ENVIO>"
+      NOTIFICACIONES_AUTH_API_URL: "<NOTIFICACIONES_AUTH_API_URL>"
+      NOTIFICACIONES_CLIENT_ID: "<NOTIFICACIONES_CLIENT_ID>"
+      NOTIFICACIONES_CLIENT_SECRET: "<NOTIFICACIONES_CLIENT_SECRET>"
+      NOTIFICACIONES_GRANT_TYPE: "<NOTIFICACIONES_GRANT_TYPE>"
+      NOTIFICACIONES_NOTIFICAR_API_URL: "<NOTIFICACIONES_NOTIFICAR_API_URL>"
+      NOTIFICACIONES_PUBLICAR_REQUERIMIENTO_TEMPLATE_ID: "<NOTIFICACIONES_PUBLICAR_REQUERIMIENTO_TEMPLATE_ID>"
+      NOTIFICACIONES_APLAZAR_REQUERIMIENTO_TEMPLATE_ID: "<NOTIFICACIONES_APLAZAR_REQUERIMIENTO_TEMPLATE_ID>"
+      NOTIFICACIONES_APP_UUID: "<NOTIFICACIONES_APP_UUID>"
+      NOTIFICACIONES_ASUNTO_PUBLICAR_REQUERIMIENTO: "<NOTIFICACIONES_ASUNTO_PUBLICAR_REQUERIMIENTO>"
+      NOTIFICACIONES_ASUNTO_APLAZAR_REQUERIMIENTO: "<NOTIFICACIONES_ASUNTO_APLAZAR_REQUERIMIENTO>"
+      GET_USER_INFO_API_URL: "<GET_USER_INFO_API_URL>"
+      LOCAL_TIMEZONE: "<LOCAL_TIMEZONE>"
+      DESTINATARIOS_MAX_CONCURRENTS: "<DESTINATARIOS_MAX_CONCURRENTS>"
+      INTERESADOS_API_URL: "<INTERESADOS_API_URL>"
+      INTERESADOS_CACHE_TTL: "<INTERESADOS_CACHE_TTL>"
+      NOTIFICACIONES_RECORDAR_RESPONDER_REQUERIMIENTO_TEMPLATE_ID: "<NOTIFICACIONES_RECORDAR_RESPONDER_REQUERIMIENTO_TEMPLATE_ID>"
+      NOTIFICACIONES_ASUNTO_RECORDAR_RESPONDER_REQUERIMIENTO: "<NOTIFICACIONES_ASUNTO_RECORDAR_RESPONDER_REQUERIMIENTO>"
+  - apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+        name: <APP_NAME>
+        namespace: <NAME_SPACE>
+        labels:
+          application: <APP_NAME>
+          app.kubernetes.io/part-of: <APP_GROUP>
+    spec:
+      selector:
+          matchLabels:
+            application: <APP_NAME>
+      replicas: <REPLICAS>
+      template:
+          metadata:
+            labels:
+              application: <APP_NAME>
+          spec:
+            automountServiceAccountToken: false
+            containers:
+              - name: <APP_NAME>
+                image: >-
+                  image-registry.openshift-image-registry.svc:5000/<NAME_SPACE>/<APP_NAME>:<GIT_COMMIT>
+                ports:
+                  - containerPort: <PORT>  
+                envFrom:
+                  - configMapRef:
+                      name: <APP_NAME_CM>                
+                resources:
+                  limits:
+                    cpu: <LIMIT_CPU>
+                    memory: <LIMIT_MEMORY>
+                  requests:
+                    cpu: <REQUEST_CPU>
+                    memory: <REQUEST_MEMORY>
+            nodeSelector:
+              ambientes.ocp.coordinador.cl/<AMBIENTE>: 'true'
+  - apiVersion: v1
+    kind: Service
+    metadata:
+      labels:
+        application: <APP_NAME>
+      name: <APP_NAME>
+      namespace: <NAME_SPACE>
+    spec:
+      ports:
+      - name: '<PORT>'
+        port: <PORT>
+        protocol: TCP
+        targetPort: <PORT> 
+      selector:
+        application: <APP_NAME>
+  - apiVersion: route.openshift.io/v1
+    kind: Route
+    metadata:
+      labels:
+        application: <APP_NAME>
+        namespace: <NAME_SPACE>
+      annotations:
+        haproxy.router.openshift.io/timeout: 180s  
+      name: <APP_NAME>
+    spec:
+      to:
+        kind: Service
+        name: <APP_NAME>
+        weight: 100
+      port:
+        targetPort: '<PORT>'
+      tls:
+        termination: edge
+      wildcardPolicy: None
+parameters:
+  - displayName: Domain name
+    name: DOMAIN
+    required: true
+    value: apps.prod-os-1.coordinador.cl

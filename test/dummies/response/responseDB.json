@@ -1,0 +1,93 @@
+{
+    "id": "D2F4CD56-A2A5-EC11-A22A-C896653B8851",
+    "tipoLogin": "GUEST",
+    "tipoFlujo": "NO_ENERGY",
+    "creacion": "2022-03-17T03:28:41.000Z",
+    "canal": "WEB",
+    "cliente": {
+      "id": "D1F4CD56-A2A5-EC11-A22A-C896653B8851",
+      "rut": "12111111-2",
+      "email": "q@q.cl",
+      "empresas": [ 
+          {
+              "id": "d3f4cd56-a2a5-ec11-a22a-c896653b8851",
+              "codEmpresa": "F",
+              "nroDocumento": null,
+              "servicios": [
+                  {
+                    "id": "D4F4CD56-A2A5-EC11-A22A-C896653B8851",
+                    "nroServicio": "123444323444"
+                  },
+                  {
+                    "id": "D5F4CD56-A2A5-EC11-A22A-C896653B8851",
+                    "nroServicio": "123444323445"
+                  }
+              ]
+          },
+          {
+            "id": "D6F4CD56-A2A5-EC11-A22A-C896653B8851",
+            "codEmpresa": "S",
+            "nroDocumento": null,
+            "servicios": [
+                {
+                    "id": "D7F4CD56-A2A5-EC11-A22A-C896653B8851",
+                    "nroServicio": "223444323444"
+                }
+            ]
+          }
+      ]
+    },
+    "ordenes": [
+      {
+        "id": "657740A6-B3A5-EC11-A22A-C896653B8851",
+        "estado": "",
+        "nroOrden": 12345,
+        "codEmpresa": "F",
+        "creacion": "2022-03-17T05:32:36.000Z",
+        "actualizacion": "2022-03-17T15:08:33.000Z",
+        "recaudador": {
+          "id": "1BBD56AF-05C8-EC11-997E-C896653B26CE",
+          "token": "01ab9e806959c4295426f64ab39aa7ac5bb5cd5c4731992d07387ea6a0cbfea2",
+          "url": "https://webpay3gint.transbank.cl/webpayserver/initTransaction",
+          "sessionId": "7491d0d0-ed96-4eb1-9351-b3267289d173",
+          "amount": 19200,
+          "status": "AUTHORIZED",
+          "vci": "TSY",
+          "buy_order": "112",
+          "accounting_date": "0429",
+          "transaction_date": "2022-04-29T21:45:30.351Z",
+          "authorization_code": "1415",
+          "payment_type_code": "VD",
+          "payment_type": "Sin Cuotas",
+          "payment_type_transaction": "Pago de servicio",
+          "response_code": 0,
+          "card_detail": {
+              "id": "7723B6E2-05C8-EC11-997E-C896653B26CE",
+              "card_number": "7763"
+          },
+          "installments_amount": null,
+          "installments_number": 0
+      },
+        "detalles": [
+            {
+                "id": "667740A6-B3A5-EC11-A22A-C896653B8851",
+                "tipoDocumento": 39,
+                "vencimiento": 1234,
+                "nroServicio": 10649116,
+                "nroDocumentoSII": 13871731,
+                "nroDocumentoSap": "39",
+                "valor": 1000
+            },
+            {
+                "id": "677740A6-B3A5-EC11-A22A-C896653B8851",
+                "tipoDocumento": 39,
+                "vencimiento": 1234,
+                "nroServicio": 10649116,
+                "nroDocumentoSII": 13871732,
+                "nroDocumentoSap": "39",
+                "valor": 2000
+            }
+        ]
+      }
+    ]
+  }
